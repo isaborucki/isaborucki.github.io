@@ -1,0 +1,28 @@
+# Isabelle Borucki — Research & Projects
+
+A responsive, buildless personal academic website prepared for `isaborucki/isabelleborucki`.
+
+## Publish with GitHub Pages
+
+1. Upload the contents of this folder to the repository's `main` branch, keeping `.github/workflows/pages.yml` and `.nojekyll` (hidden files).
+2. In the repository, open **Settings → Pages → Build and deployment → Source**, and select **GitHub Actions**.
+3. Open **Actions → Deploy research profile → Run workflow**, or push a change to `main`.
+4. The workflow publishes the site at the URL reported in its deployment environment. The expected project URL is `https://isaborucki.github.io/isabelleborucki/`.
+
+## Edit the website
+
+- `index.html`: profile, research narrative, teaching, navigation, and links.
+- `content.json`: project cards, method tags, publication metadata, plus `speeches` and `outreach` lists rendered as event rows.
+- `index.html` sections `#speeches` and `#outreach` are populated from those two `content.json` arrays by `app.js`.
+- `styles.css`: visual design and responsive layout.
+- `app.js`: accessible project filters, publication search, year filter, and show-all control.
+- `cv.html` / `cv-en.html`: academic CV in German and English, rendered from the committed `CV_Borucki.qmd` / `CV_Borucki_en.qmd`; regenerate with `quarto render CV_Borucki.qmd --to html`, rename the output to `cv.html`, and keep the `CV_Borucki_files/` libs directory.
+- `portrait.jpg`: portrait photo. Credit: Bea Roth Photography. Photographer credit is retained on the site; no new license is asserted.
+
+Profile text is currently in `index.html`. Some descriptive fields in `content.json` are retained as a portable content record; changing those fields does not replace the HTML biography.
+
+Preview with `python3 -m http.server 4173` and visit `http://localhost:4173`. Use HTTP rather than opening `index.html` directly so the browser can fetch `content.json`.
+
+## Hosting
+
+GitHub Pages is configured to deploy this repository through GitHub Actions. The project URL is https://isaborucki.github.io/isabelleborucki/. 
